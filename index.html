@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ByBraids | Especialistas em Tranças em Saquarema</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&display=swap" rel="stylesheet">
+
+    <style>
+        /* Paleta de Cores Baseada na Imagem de Pagamento */
+        :root {
+            --cor-fundo: #FFF8F5; /* Fundo bem clarinho e quente */
+            --cor-primaria: #8B4026; /* Terracota do fundo da imagem de pagamentos */
+            --cor-secundaria: #DEABA0; /* Rosa/Bege claro dos botões */
+            --cor-texto: #4A2511; /* Marrom bem escuro para textos */
+            --cor-texto-claro: #FFFFFF;
+        }
+
+        /* Configurações Globais */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+            line-height: 1.6;
+        }
+        a {
+            text-decoration: none;
+        }
+        
+        /* Aplicação da Fonte Abril Fatface nos Títulos */
+        h1, h2, h3, .elegant-title {
+            font-family: 'Abril Fatface', serif;
+            font-weight: normal; 
+        }
+
+        /* Cabeçalho e Hero (Início) */
+        header {
+            background-color: var(--cor-primaria);
+            color: var(--cor-texto-claro);
+            text-align: center;
+            padding: 3rem 1rem 2rem;
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
+        }
+        header h1 {
+            font-size: 4rem;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+        }
+        .hero-img {
+            margin-top: -30px; 
+            text-align: center;
+        }
+        .hero-img img {
+            width: 90%;
+            max-width: 400px;
+            border-radius: 20px;
+            border: 5px solid var(--cor-secundaria);
+            box-shadow: 0 10px 20px rgba(139, 64, 38, 0.2);
+        }
+
+        /* Container Principal */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 3rem 1rem;
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+            color: var(--cor-primaria);
+            letter-spacing: 1px;
+        }
+
+        /* Seção História e Divulgação */
+        .about-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+            align-items: center;
+        }
+        .about-text {
+            background: #FFFFFF;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-left: 8px solid var(--cor-secundaria);
+        }
+        .about-text h3 {
+            color: var(--cor-primaria);
+            margin-bottom: 1rem;
+            font-size: 2rem;
+        }
+        .instagram-embed {
+            text-align: center;
+            background: #FFFFFF;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .instagram-embed p {
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+            color: var(--cor-primaria);
+        }
+        .img-destaque {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            border: 4px solid var(--cor-secundaria);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .btn-insta {
+            display: inline-block;
+            background-color: var(--cor-secundaria);
+            color: var(--cor-texto);
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+        .btn-insta:hover {
+            background-color: var(--cor-primaria);
+            color: var(--cor-texto-claro);
+        }
+
+        /* Tipos de Tranças (Com Imagens) */
+        .techniques {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+        .card {
+            background: #FFFFFF;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            text-align: center;
+            border-bottom: 5px solid var(--cor-secundaria);
+            transition: transform 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        /* CSS para ajustar as imagens das tranças perfeitamente */
+        .card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+        .card h3 {
+            color: var(--cor-primaria);
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+
+        /* Depoimentos */
+        .testimonials {
+            background-color: var(--cor-secundaria);
+            padding: 3rem 1rem;
+            border-radius: 20px;
+            margin-bottom: 4rem;
+        }
+        .testimonials .section-title {
+            color: var(--cor-texto);
+        }
+        .comments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        .comment-card {
+            background: #FFFFFF;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .comment-card strong {
+            color: var(--cor-primaria);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        .comment-card p {
+            font-style: italic;
+        }
+
+        /* Formas de Pagamento */
+        .payments {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        .payments img {
+            width: 100%;
+            max-width: 350px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* Call to Action Final */
+        .cta-section {
+            text-align: center;
+            background: var(--cor-primaria);
+            padding: 4rem 2rem;
+            border-radius: 20px;
+            color: var(--cor-texto-claro);
+        }
+        .cta-section p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            font-family: 'Abril Fatface', serif;
+            letter-spacing: 1px;
+        }
+        .cta-btn {
+            display: inline-block;
+            background-color: var(--cor-secundaria);
+            color: var(--cor-texto);
+            padding: 1rem 3rem;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .cta-btn:hover {
+            transform: scale(1.05);
+            background-color: #FFFFFF;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 3rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>ByBraids</h1>
+        <p>Arte, técnica e cuidado em cada detalhe.</p>
+    </header>
+
+    <div class="hero-img">
+        <img src="meninas.jpg" alt="Equipe ByBraids - Especialistas em Tranças">
+    </div>
+
+    <div class="container">
+        
+        <div class="about-section">
+            <div class="about-text">
+                <h3 class="elegant-title">Nossa História</h3>
+                <p>Nós somos as mãos por trás da ByBraids! Trabalhamos com dedicação para realçar a beleza de cada cliente, entregando tranças perfeitas, duradouras e com muito estilo.</p>
+                <br>
+                <p>Venha conhecer um pouco mais da nossa trajetória no nosso Instagram.</p>
+                <a href="https://www.instagram.com/p/DXphEioCWFq/" class="btn-insta" target="_blank">Ler nossa história</a>
+            </div>
+
+            <div class="instagram-embed">
+                <p class="elegant-title">Nosso Trabalho em Destaque</p>
+                
+                <img src="destaque.jpg" alt="Trabalho de trança em destaque" class="img-destaque">
+                
+                <a href="https://www.instagram.com/p/DXFZLV-CWsx/" class="btn-insta" target="_blank">Ver post oficial</a>
+            </div>
+        </div>
+
+        <h2 class="section-title">Nossos Estilos de Tranças</h2>
+        <div class="techniques">
+            <div class="card">
+                <img src="knotless.jpg" alt="Estilo de trança Knotless">
+                <h3 class="elegant-title">Knotless</h3>
+                <p>Tranças sem nó na raiz. Uma técnica moderna que proporciona menos tensão no couro cabeludo, mais leveza e um acabamento incrivelmente natural e confortável.</p>
+            </div>
+            <div class="card">
+                <img src="gypsy.jpg" alt="Estilo de trança Gypsy">
+                <h3 class="elegant-title">Gypsy</h3>
+                <p>Um estilo boêmio e livre! Mescla as tranças com fios soltos e ondulados ao longo do comprimento, trazendo muito movimento, volume e personalidade para o visual.</p>
+            </div>
+            <div class="card">
+                <img src="knotlesscachos.jpg" alt="Estilo de trança Knotless com Cachos">
+                <h3 class="elegant-title">Knotless com Cachos</h3>
+                <p>A união perfeita: a leveza e a proteção da técnica knotless combinada com o glamour dos cachos soltos, criando um look altamente sofisticado e cheio de atitude.</p>
+            </div>
+        </div>
+
+        <div class="testimonials">
+            <h2 class="section-title">O que dizem sobre nós</h2>
+            <div class="comments-grid">
+                <div class="comment-card">
+                    <strong>@beatriz__figalo</strong>
+                    <p>"Perfeitoooo ❤️❤️"</p>
+                </div>
+                <div class="comment-card">
+                    <strong>@mello_view</strong>
+                    <p>"Estão arrasando 👏🏼👏🏼"</p>
+                </div>
+                <div class="comment-card">
+                    <strong>@souzamariiana6</strong>
+                    <p>"Cada modelo mais lindo que o outro 🤩"</p>
+                </div>
+                <div class="comment-card">
+                    <strong>@claudia.stabille</strong>
+                    <p>"Lindos, parabéns meninas ❤️"</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="payments">
+            <h2 class="section-title">Formas de Pagamento</h2>
+            <img src="pagamentos.jpeg" alt="Formas de pagamento: Dinheiro, Pix, Cartão de crédito ou débito">
+        </div>
+
+        <div class="cta-section">
+            <p>Pronta para renovar o seu visual e agendar o seu horário com a gente?</p>
+            <a href="https://www.instagram.com/bybraidsrj/" class="cta-btn" target="_blank">Agendar pelo Instagram (DM)</a>
+        </div>
+
+    </div>
+
+</body>
+</html>
